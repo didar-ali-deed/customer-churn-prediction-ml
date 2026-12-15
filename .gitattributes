@@ -1,0 +1,11 @@
+# Keep source-code statistics focused on maintained Python code.
+*.py linguist-language=Python
+
+# Jupyter notebooks are not part of this Python-first repository.
+*.ipynb linguist-detectable=false
+
+# Generated datasets, model artifacts, and reports are project outputs,
+# not source code; exclude them from GitHub's language breakdown.
+data/** linguist-detectable=false
+models/** linguist-detectable=false
+reports/** linguist-detectable=false
