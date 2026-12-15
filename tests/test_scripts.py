@@ -1,8 +1,6 @@
 """Check that all project workflow stages have Python entry points."""
 
 import ast
-from pathlib import Path
-
 from src.config import ROOT
 
 EXPECTED_RUNNERS = (
