@@ -1,6 +1,5 @@
-"""Run every script and optionally execute all nine notebooks in order."""
+"""Run the complete Python workflow, lint checks, and automated tests."""
 
-import argparse
 import logging
 import subprocess
 import sys
@@ -8,26 +7,31 @@ import sys
 from src.config import ROOT
 
 LOGGER = logging.getLogger(__name__)
-RUNNERS = ["01_audit.py", "02_clean.py", "03_eda.py", "04_features.py",
-           "05_baseline.py", "06_train.py", "07_evaluate.py", "08_explain.py", "09_summary.py"]
+RUNNERS = [
+    "01_audit.py",
+    "02_clean.py",
+    "03_eda.py",
+    "04_features.py",
+    "05_baseline.py",
+    "06_train.py",
+    "07_evaluate.py",
+    "08_explain.py",
+    "09_summary.py",
+]
+
+
+def run(command: list[str]) -> None:
+    """Execute a command from the repository root and fail on errors."""
+    LOGGER.info("Running: %s", " ".join(command))
+    subprocess.run(command, cwd=ROOT, check=True)
 
 
 def main() -> None:
-    """Reproduce artifacts before checking lint/tests, with optional notebook execution."""
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--notebooks", action="store_true")
-    args = parser.parse_args()
+    """Run every analysis stage, then enforce lint and test checks."""
     for runner in RUNNERS:
-        LOGGER.info("Running %s", runner)
-        subprocess.run([sys.executable, str(ROOT / "scripts" / runner)], cwd=ROOT, check=True)
-    if args.notebooks:
-        for notebook in sorted((ROOT / "notebooks").glob("*.ipynb")):
-            LOGGER.info("Executing %s", notebook.name)
-            subprocess.run([sys.executable, "-m", "nbconvert", "--to", "notebook",
-                            "--execute", "--inplace", "--ExecutePreprocessor.timeout=7200",
-                            str(notebook)], cwd=ROOT, check=True)
-    subprocess.run([sys.executable, "-m", "ruff", "check", "."], cwd=ROOT, check=True)
-    subprocess.run([sys.executable, "-m", "pytest", "-q"], cwd=ROOT, check=True)
+        run([sys.executable, str(ROOT / "scripts" / runner)])
+    run([sys.executable, "-m", "ruff", "check", "."])
+    run([sys.executable, "-m", "pytest", "-q"])
 
 
 if __name__ == "__main__":
