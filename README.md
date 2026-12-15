@@ -2,7 +2,7 @@
 
 A reproducible, Python-first machine learning project that predicts customer churn in a telecommunications dataset and helps prioritize customers for retention review.
 
-The project covers data auditing, leakage-aware preprocessing, exploratory analysis, feature engineering, model comparison, hyperparameter tuning, threshold selection, held-out evaluation, and SHAP explainability. The workflow is implemented as executable Python scripts backed by reusable modules in `src/`—no Jupyter notebook runtime is required.
+The project covers data auditing, leakage-aware preprocessing, exploratory analysis, feature engineering, model comparison, hyperparameter tuning, threshold selection, held-out evaluation, and SHAP explainability. The workflow is implemented as executable Python scripts backed by reusable modules in `src/`; notebooks are not part of the current project workflow.
 
 > **Important:** A churn prediction is a risk signal for review. It does not prove why a customer will leave, and it does not establish that a retention offer will prevent churn.
 
